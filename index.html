@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>आर.जी ग्राफिक्स | One Stop Branding Solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#8b0000;
+  --primary-dark:#5c0000;
+  --accent:#d4af37;
+  --accent-light:#f1c40f;
+  --bg:#fdf9f4;
+  --surface:#ffffff;
+  --text:#1a1a1a;
+  --muted:#6b6b6b;
+  --border:#e8ddd2;
+  --radius:18px;
+  --shadow-sm:0 4px 14px rgba(0,0,0,.05);
+  --shadow-md:0 18px 40px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter','Noto Sans Devanagari',sans-serif;
+  overflow-x:hidden;
+  width:100%;
+  -webkit-font-smoothing:antialiased;
+}
+body.lang-mr .en{display:none!important;}
+body.lang-en .mr{display:none!important;}
+body.lang-mr{font-family:'Noto Sans Devanagari','Inter',sans-serif;}
+h1,h2,h3,.display{font-family:'Poppins','Noto Sans Devanagari',sans-serif; font-weight:700; color:var(--text);}
+img{max-width:100%; display:block;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+::selection{background:var(--accent); color:#fff;}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:1000;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px clamp(14px,4vw,48px);
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(12px);
+  transition:all .35s ease;
+  border-bottom:1px solid var(--border);
+}
+nav.scrolled{background:rgba(255,255,255,0.98); box-shadow:var(--shadow-sm);}
+.logo{display:flex; align-items:center; gap:10px;}
+.logo .drops{display:flex; gap:2px;}
+.drops span{width:7px; height:10px; border-radius:50% 50% 50% 0; display:inline-block; transform:rotate(45deg);}
+.logo-text{font-family:'Poppins','Noto Sans Devanagari',sans-serif; font-weight:800; font-size:clamp(18px,3vw,24px); letter-spacing:.5px; color:var(--text); line-height:1;}
+.logo-text small{display:block; font-size:9px; font-weight:600; letter-spacing:2px; color:var(--accent); text-transform:uppercase; margin-top:2px;}
+.nav-right-group{display:flex; align-items:center; gap:clamp(18px,2.6vw,40px);}
+.nav-links{display:flex; align-items:center; gap:clamp(14px,2vw,30px);}
+.nav-links a{font-size:14px; font-weight:600; color:var(--muted); transition:color .2s; position:relative;}
+.nav-links a:hover{color:var(--primary);}
+.nav-right{display:flex; align-items:center; gap:14px;}
+.lang-toggle{
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  border-radius:100px; padding:6px 4px; font-size:12px; font-weight:700; display:flex; gap:2px;
+}
+.lang-toggle button{border:none; background:transparent; color:var(--muted); padding:5px 10px; border-radius:100px; font-size:12px; font-weight:700; transition:all .2s;}
+.lang-toggle button.active{background:var(--primary); color:#fff;}
+.wa-btn{
+  background:#22c55e; color:#fff; font-weight:700; font-size:13px;
+  padding:10px 18px; border-radius:100px; display:flex; align-items:center; gap:7px;
+  box-shadow:0 6px 20px rgba(34,197,94,0.3); border:none; white-space:nowrap;
+}
+.burger{display:none; flex-direction:column; gap:5px; background:none; border:none; padding:6px;}
+.burger span{width:22px; height:2px; background:var(--text); border-radius:2px;}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100svh; width:100%; display:flex; align-items:center;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(212,175,55,0.15), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(139,0,0,0.08), transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #fdf9f4 100%);
+  padding-top:90px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-grid{
+  display:grid; grid-template-columns:1.1fr .9fr; gap:40px; align-items:center;
+  width:100%; padding:20px clamp(16px,5vw,64px) 60px;
+}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:2px;
+  color:var(--primary); text-transform:uppercase; margin-bottom:18px; border:1px solid rgba(139,0,0,.25);
+  padding:6px 14px; border-radius:100px; background:rgba(139,0,0,.05);
+}
+.hero h1{ font-size:clamp(38px,6.4vw,72px); line-height:1.05; color:var(--text); margin-bottom:20px; }
+.hero h1 .accent{ color:var(--primary); position:relative; }
+.hero p.sub{ font-size:clamp(15px,1.8vw,19px); color:var(--muted); max-width:520px; margin-bottom:32px; line-height:1.6; }
+.hero-ctas{ display:flex; flex-wrap:wrap; gap:14px; }
+.btn-primary{
+  background:var(--primary); color:#fff; font-weight:700; font-size:15px;
+  padding:15px 28px; border-radius:14px; display:inline-flex; align-items:center; gap:9px;
+  box-shadow:0 10px 30px rgba(139,0,0,0.25); transition:all .2s;
+}
+.btn-primary:hover{ background:var(--primary-dark); transform:translateY(-2px); }
+.btn-secondary{
+  border:1.5px solid var(--border); color:var(--text); font-weight:700; font-size:15px;
+  padding:15px 26px; border-radius:14px; display:inline-flex; align-items:center; gap:9px; transition:.2s;
+  background:#fff;
+}
+.btn-secondary:hover{ border-color:var(--accent); color:var(--primary); }
+.hero-stats{ display:flex; gap:clamp(20px,4vw,44px); margin-top:44px; flex-wrap:wrap; }
+.stat b{ font-family:'Poppins','Noto Sans Devanagari'; font-size:clamp(24px,3vw,32px); color:var(--accent); display:block; }
+.stat span{ font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+.hero-visual{ position:relative; display:flex; justify-content:center; }
+.hero-visual img{
+  border-radius:22px; box-shadow:var(--shadow-md); max-width:600px; width:100%;
+  border:1px solid var(--border); transform:rotate(2deg);
+}
+.hero-visual::before{
+  content:''; position:absolute; inset:-30px; border-radius:30px;
+  background:conic-gradient(from 90deg, #d4af37, #8b0000, #f1c40f, #8b0000, #d4af37);
+  filter:blur(60px); opacity:.18; z-index:-1;
+}
+
+/* ---------- MARQUEE ---------- */
+.marquee-wrap{ width:100%; background:var(--accent); overflow:hidden; padding:14px 0; border-top:1px solid rgba(0,0,0,.05); border-bottom:1px solid rgba(0,0,0,.05); }
+.marquee{ display:flex; white-space:nowrap; animation:scroll 26s linear infinite; width:max-content; }
+.marquee span{ color:#fff; font-family:'Poppins','Noto Sans Devanagari'; font-weight:700; font-size:16px; padding:0 24px; display:flex; align-items:center; gap:10px; }
+.marquee span:after{ content:'✦'; opacity:.6; margin-left:24px; }
+@keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+/* ---------- SECTION HEADERS ---------- */
+.sec-head{ padding:80px clamp(16px,5vw,64px) 40px; max-width:900px; }
+.sec-tag{ font-size:12px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:14px; display:block; }
+.sec-head h2{ font-size:clamp(28px,4.5vw,44px); color:var(--text); line-height:1.15; }
+.sec-head p{ color:var(--muted); margin-top:14px; font-size:15px; max-width:560px; line-height:1.6; }
+
+/* ---------- SERVICES ---------- */
+.services{
+  padding:0 clamp(16px,5vw,64px) 90px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+}
+.service-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+  transition:.25s;
+  display:flex;
+  flex-direction:column;
+}
+.service-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); border-color:rgba(139,0,0,.3); }
+
+.service-img-wrapper{
+  position:relative; width:100%; height:auto; cursor:pointer; overflow:hidden; aspect-ratio:1/1; background:#f5f5f5;
+}
+.carousel-track{ display:flex; height:100%; transition:transform 0.3s ease; }
+.carousel-slide{ min-width:100%; height:100%; }
+.carousel-slide img{ width:100%; height:100%; object-fit:cover; }
+.service-img-wrapper .carousel-btn{
+  position:absolute; top:50%; transform:translateY(-50%);
+  background:rgba(255,255,255,0.8); border:none; border-radius:50%; width:28px; height:28px; font-size:18px; font-weight:bold; color:var(--primary); cursor:pointer; z-index:10; box-shadow:var(--shadow-sm);
+}
+.service-img-wrapper .carousel-btn.prev{ left:8px; }
+.service-img-wrapper .carousel-btn.next{ right:8px; }
+.service-img-wrapper .carousel-dots{
+  position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:6px; z-index:10;
+}
+.service-img-wrapper .carousel-dots .dot{
+  width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.6); cursor:pointer; transition:background .3s;
+}
+.service-img-wrapper .carousel-dots .dot.active{ background:#fff; transform:scale(1.2); }
+
+.service-content{ padding:20px; display:flex; flex-direction:column; flex:1; }
+.service-content h3{ font-size:16px; color:var(--text); margin-bottom:8px; line-height:1.4; }
+.service-content p{ font-size:13px; color:var(--muted); line-height:1.5; flex:1; }
+.svc-cta{ margin-top:16px; display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:#16a34a; }
+.svc-cta svg{ width:15px; height:15px; }
+.svc-cta:hover{ color:#22c55e; }
+.icon-svg{ display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+.icon-svg svg{ width:1em; height:1em; }
+
+/* ---------- GALLERY ---------- */
+.g-filters{ display:flex; flex-wrap:wrap; gap:10px; padding:0 clamp(16px,5vw,64px) 30px; }
+.g-filter{
+  background:var(--surface); border:1px solid var(--border); color:var(--muted);
+  font-size:13px; font-weight:600; padding:9px 16px; border-radius:100px; transition:.2s; white-space:nowrap;
+}
+.g-filter:hover{ border-color:var(--accent); color:var(--text); }
+.g-filter.active{ background:var(--primary); border-color:var(--primary); color:#fff; }
+.g-item.g-hidden{ display:none; }
+.gallery{ columns:4 220px; column-gap:12px; padding:0 clamp(10px,3vw,30px) 90px; width:100%; }
+.g-item{ break-inside:avoid; margin-bottom:12px; position:relative; border-radius:14px; overflow:hidden; border:1px solid var(--border); }
+.g-item img{ width:100%; display:block; transition:transform .5s; }
+.g-item:hover img{ transform:scale(1.06); }
+.g-overlay{ position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,.85) 100%); display:flex; flex-direction:column; justify-content:flex-end; padding:14px; opacity:0; transition:.25s; }
+.g-item:hover .g-overlay, .g-item:active .g-overlay{ opacity:1; }
+.g-cat{ font-size:11px; font-weight:700; color:#f1c40f; text-transform:uppercase; letter-spacing:1px; margin-bottom:8px; }
+.g-enquire{ background:#22c55e; color:#fff; font-size:12px; font-weight:700; padding:8px 12px; border-radius:8px; display:inline-flex; align-items:center; gap:6px; width:fit-content; }
+
+/* ---------- BANNER PREVIEW TOOL ---------- */
+.tool-section{ padding:0 clamp(16px,5vw,64px) 90px; display:grid; grid-template-columns:.9fr 1.1fr; gap:36px; align-items:start; }
+.tool-panel{ background:var(--surface); border:1px solid var(--border); border-radius:22px; padding:clamp(20px,3vw,32px); box-shadow:var(--shadow-sm); }
+.field{ margin-bottom:20px; }
+.field label{ font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:10px; display:block; }
+select, input[type=number]{ width:100%; background:var(--bg); border:1px solid var(--border); color:var(--text); padding:12px 14px; border-radius:10px; font-size:15px; font-weight:600; }
+.row2{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.slider-row{ display:flex; align-items:center; gap:12px; }
+input[type=range]{ flex:1; accent-color:var(--primary); }
+.range-val{ font-family:'Poppins','Noto Sans Devanagari'; color:var(--primary); font-size:14px; min-width:52px; text-align:right; }
+.frame-stage{ background:radial-gradient(circle at 50% 20%, #f1f5f9, #e2e8f0 70%); border-radius:22px; border:1px solid var(--border); min-height:420px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; padding:30px; transition:background .3s; }
+.frame-stage.style-wall{ background:radial-gradient(circle at 50% 15%, #fdf6ec, #f5e6d3 75%); }
+.hoarding{ position:relative; display:flex; flex-direction:column; align-items:center; }
+.hoarding .frame{ border:14px solid #334155; border-radius:4px; box-shadow:0 20px 50px rgba(0,0,0,.4), inset 0 0 0 2px #475569; overflow:hidden; background:#fff; transition:width .3s, height .3s, border .3s; }
+.hoarding.style-wall .frame{ border:8px solid #78716c; box-shadow:0 10px 30px rgba(0,0,0,.3), inset 0 0 0 2px #a8a29e; }
+.hoarding.style-standee .frame, .hoarding.style-rollup .frame{ border-width:10px; }
+.hoarding .frame img{ width:100%; height:100%; object-fit:cover; display:block; }
+.poles{ display:flex; justify-content:space-between; width:76%; margin-top:0; }
+.pole{ width:10px; height:70px; background:linear-gradient(90deg,#475569,#64748b,#475569); border-radius:2px; }
+.stand-base{ display:none; margin-top:0; }
+.hoarding.style-pole .poles{ display:flex; }
+.hoarding.style-pole .stand-base{ display:none; }
+.hoarding.style-wall .poles{ display:none; }
+.hoarding.style-wall .stand-base{ display:none; }
+.hoarding.style-standee .poles{ display:none; }
+.hoarding.style-standee .stand-base{ display:block; width:26%; height:16px; background:linear-gradient(90deg,#475569,#64748b,#475569); border-radius:3px; }
+.hoarding.style-rollup .poles{ display:none; }
+.hoarding.style-rollup .stand-base{ display:block; width:58%; height:20px; background:linear-gradient(90deg,#475569,#64748b,#475569); border-radius:5px; }
+.upload-zone{ border:1.5px dashed #cbd5e1; border-radius:14px; padding:22px 14px; text-align:center; cursor:pointer; transition:.2s; color:var(--muted); background:#fff; }
+.upload-zone svg{ margin-bottom:8px; color:var(--primary); }
+.upload-zone p{ font-size:12.5px; line-height:1.5; }
+.upload-zone:hover, .upload-zone.drag-over{ border-color:var(--primary); background:rgba(139,0,0,.06); color:var(--text); }
+.reset-btn{ display:flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:10px; background:transparent; border:1px solid var(--border); color:var(--muted); font-size:12.5px; font-weight:600; padding:9px 12px; border-radius:10px; transition:.2s; }
+.reset-btn:hover{ border-color:var(--primary); color:var(--primary); }
+.size-tag{ margin-top:16px; background:rgba(139,0,0,.1); border:1px solid rgba(139,0,0,.3); color:var(--primary); padding:7px 16px; border-radius:100px; font-family:'Poppins','Noto Sans Devanagari'; font-size:14px; font-weight:700; }
+
+/* ---------- PRICING ---------- */
+.pricing-wrap{ padding:0 clamp(16px,5vw,64px) 100px; }
+.price-card{ background:linear-gradient(160deg, #ffffff, #fdf9f4); border:1px solid var(--border); border-radius:26px; padding:clamp(24px,4vw,44px); display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; position:relative; overflow:hidden; box-shadow:var(--shadow-md); }
+.price-card::after{ content:''; position:absolute; width:400px; height:400px; background:radial-gradient(circle, rgba(212,175,55,.15), transparent 70%); top:-150px; right:-150px; }
+.price-form .field{ margin-bottom:16px; }
+.total-box{ text-align:center; padding:30px 20px; background:var(--bg); border-radius:20px; border:1px dashed var(--accent); }
+.total-box .label{ font-size:12px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); }
+.total-box .amount{ font-family:'Poppins','Noto Sans Devanagari'; font-size:clamp(38px,5vw,54px); color:var(--primary); margin:10px 0; }
+.total-box .note{ font-size:11.5px; color:var(--muted); line-height:1.5; }
+.total-box .btn-primary{ margin-top:18px; width:100%; justify-content:center; }
+
+/* ---------- TRUST ---------- */
+.about-grid{ padding:0 clamp(16px,5vw,64px) 90px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.about-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:30px 26px; box-shadow:var(--shadow-sm); }
+.about-card .ic{ width:30px; height:30px; margin-bottom:16px; color:var(--primary); }
+.about-card .ic svg{ width:100%; height:100%; }
+.about-card h3{ font-size:17px; color:var(--text); margin-bottom:8px; }
+.about-card p{ font-size:13.5px; color:var(--muted); line-height:1.6; }
+.trust{ padding:0 clamp(16px,5vw,64px) 100px; display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.trust .card{ text-align:center; padding:30px 16px; border:1px solid var(--border); border-radius:18px; background:var(--surface); box-shadow:var(--shadow-sm); }
+.trust .card b{ display:block; font-family:'Poppins','Noto Sans Devanagari'; font-size:26px; color:var(--accent); margin-bottom:6px; }
+.trust .card span{ font-size:13px; color:var(--muted); }
+
+/* ---------- FOOTER ---------- */
+footer{ background:#f1ede9; padding:60px clamp(16px,5vw,64px) 100px; border-top:1px solid var(--border); }
+.foot-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:40px; margin-bottom:40px; }
+.foot-grid h4{ color:var(--text); font-size:14px; margin-bottom:16px; letter-spacing:1px; text-transform:uppercase; }
+.foot-grid p, .foot-grid a{ color:var(--muted); font-size:14px; line-height:2; display:block; }
+.foot-grid a:hover{ color:var(--primary); }
+.foot-icon-link{ display:flex !important; align-items:center; gap:9px; }
+.map-embed{ width:100%; height:260px; border-radius:var(--radius); overflow:hidden; margin-bottom:34px; border:1px solid var(--border); filter:grayscale(.25) contrast(1.05); }
+.map-embed iframe{ width:100%; height:100%; display:block; }
+.copyright{ text-align:center; font-size:12.5px; color:var(--muted); padding-top:24px; border-top:1px solid var(--border); }
+
+.wa-float{ position:fixed; bottom:22px; right:18px; z-index:900; background:#22c55e; width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(34,197,94,.4); animation:pulse 2.4s infinite; }
+@keyframes pulse{ 0%{box-shadow:0 0 0 0 rgba(34,197,94,.5);} 70%{box-shadow:0 0 0 16px rgba(34,197,94,0);} 100%{box-shadow:0 0 0 0 rgba(34,197,94,0);} }
+
+/* ---------- MODAL & POPUP CSS ---------- */
+.modal-overlay { position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,0,0,0.9); z-index:9999; display:none; align-items:center; justify-content:center; padding:20px; }
+.modal-content { position:relative; max-width:80vw; max-height:80vh; width:100%; background:#fff; border-radius:var(--radius); padding:30px 50px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 30px 60px rgba(0,0,0,0.5); }
+.modal-close { position:absolute; top:-40px; right:0; color:#fff; font-size:40px; cursor:pointer; line-height:1; font-weight:300; }
+.modal-carousel-wrapper { position:relative; width:100%; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.modal-track { display:flex; transition:transform 0.3s ease; width:100%; }
+.modal-slide { min-width:100%; display:flex; justify-content:center; align-items:center; }
+.modal-slide img { max-height:65vh; max-width:100%; object-fit:contain; border-radius:8px; }
+.modal-prev, .modal-next { position:absolute; top:50%; transform:translateY(-50%); background:rgba(0,0,0,0.5); color:#fff; border:none; font-size:30px; padding:12px 20px; cursor:pointer; border-radius:50%; transition:all 0.2s; line-height:1; }
+.modal-prev:hover, .modal-next:hover { background:var(--primary); }
+.modal-prev { left:-60px; } .modal-next { right:-60px; }
+.modal-dots { display:flex; gap:10px; margin-top:20px; }
+.modal-dot { width:12px; height:12px; border-radius:50%; background:#ccc; cursor:pointer; transition:0.2s; }
+.modal-dot.active { background:var(--primary); transform:scale(1.2); }
+
+/* ---------- NEW INQUIRY FORM MODAL CSS ---------- */
+#inquiryModal .modal-content { max-width:500px; padding:30px; background:#fdf9f4; }
+.inquiry-title { font-family:'Poppins','Noto Sans Devanagari'; text-align:center; margin-bottom:20px; color:var(--primary); font-size:24px; }
+.inq-field { margin-bottom:15px; }
+.inq-field label { font-size:14px; font-weight:600; display:block; margin-bottom:5px; color:var(--text); }
+.inq-field input, .inq-field select, .inq-field textarea { width:100%; padding:12px; border:1px solid var(--border); border-radius:10px; background:#fff; font-size:15px; font-family:inherit; }
+.inq-field input[type="file"] { padding:6px; border:1px dashed var(--primary); }
+.inq-submit { width:100%; background:var(--primary); color:#fff; font-weight:700; font-size:16px; padding:14px; border:none; border-radius:10px; cursor:pointer; margin-top:10px; }
+.inq-submit:hover { background:var(--primary-dark); }
+
+/* ---------- RESPONSIVE ---------- */
+.mm-lang-toggle{ display:inline-flex; align-self:flex-start; }
+.mm-lang-toggle .lang-btn{ font-size:15px; padding:9px 18px; }
+@media (max-width:980px){
+  .nav-links{ display:none; } .nav-lang-toggle{ display:none; } .burger{ display:flex; }
+  .hero-grid{ grid-template-columns:1fr; text-align:left; } .hero-visual{ order:-1; margin-bottom:10px; } .hero-visual img{ max-width:220px; }
+  .services{ grid-template-columns:repeat(2,1fr); } .about-grid{ grid-template-columns:1fr 1fr; } .tool-section{ grid-template-columns:1fr; }
+  .price-card{ grid-template-columns:1fr; } .trust{ grid-template-columns:repeat(2,1fr); } .foot-grid{ grid-template-columns:1fr; gap:26px; }
+  .gallery{ columns:2 160px; } .modal-prev { left:10px; } .modal-next { right:10px; } .modal-content { padding:20px 10px; max-width:95vw; }
+}
+@media (max-width:600px){
+  .services, .about-grid, .trust, .gallery{ grid-template-columns:1fr; columns:1; } .tool-section, .price-card, .foot-grid{ grid-template-columns:1fr; }
+  .hero-grid{ grid-template-columns:1fr; } .hero-visual img{ max-width:400px; } .hero-stats{ gap:18px; justify-content:space-between; }
+  .stat b{ font-size:22px; } .stat span{ font-size:10px; } .frame-stage{ min-height:300px; padding:16px; } .g-filter{ padding:8px 12px; font-size:11px; }
+}
+</style>
+</head>
+<body class="lang-mr">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="i-whatsapp" viewBox="0 0 32 32"><path fill="currentColor" d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.702 4.607 1.909 6.472L4 29l7.72-1.867A11.94 11.94 0 0 0 16.001 27C22.628 27 28 21.627 28 15S22.628 3 16.001 3zm0 21.6c-1.98 0-3.833-.55-5.412-1.505l-.388-.23-4.58 1.107 1.128-4.468-.253-.397A9.564 9.564 0 0 1 5.4 15c0-5.85 4.75-10.6 10.6-10.6S26.6 9.15 26.6 15 21.85 24.6 16 24.6zm5.79-7.95c-.317-.159-1.874-.925-2.165-1.031-.29-.106-.502-.159-.714.159-.211.317-.82 1.031-1.005 1.243-.185.211-.37.238-.687.079-.317-.159-1.338-.493-2.549-1.571-.943-.841-1.58-1.878-1.765-2.195-.185-.317-.02-.489.139-.647.143-.142.317-.37.476-.555.159-.185.211-.317.317-.529.106-.211.053-.397-.026-.555-.079-.159-.714-1.719-.978-2.354-.258-.62-.52-.536-.714-.546l-.608-.011c-.211 0-.555.079-.846.397-.29.317-1.11 1.084-1.11 2.644 0 1.56 1.136 3.066 1.294 3.278.159.211 2.237 3.417 5.42 4.79.758.327 1.35.523 1.812.669.761.242 1.454.208 2.002.126.611-.091 1.874-.766 2.138-1.505.264-.74.264-1.373.185-1.505-.079-.132-.29-.211-.607-.37z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.902.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.908.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></g></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></g></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></g></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></g></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></g></symbol>
+<symbol id="i-idcard" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M4 16c0-1.5 2-2.5 4-2.5s4 1 4 2.5"/><line x1="14" y1="9" x2="18" y2="9"/><line x1="14" y1="13" x2="18" y2="13"/></g></symbol>
+<symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></g></symbol>
+</defs>
+</svg>
+
+<div id="mobile-menu" style="display:none; position:fixed; inset:0; background:#ffffff; z-index:1200; padding:100px 30px; flex-direction:column; gap:24px;">
+  <a href="#gallery" class="mm-link" style="font-size:22px; font-family:'Poppins','Noto Sans Devanagari'; color:var(--text);">गॅलरी / Gallery</a>
+  <a href="#tool" class="mm-link" style="font-size:22px; font-family:'Poppins','Noto Sans Devanagari'; color:var(--text);">बॅनर प्रिव्ह्यू / Preview</a>
+  <a href="#pricing" class="mm-link" style="font-size:22px; font-family:'Poppins','Noto Sans Devanagari'; color:var(--text);">दर / Pricing</a>
+  <a href="#contact" class="mm-link" style="font-size:22px; font-family:'Poppins','Noto Sans Devanagari'; color:var(--text);">संपर्क / Contact</a>
+  <div class="lang-toggle mm-lang-toggle" style="margin-top:10px; border-color:var(--border);">
+    <button class="lang-btn active" data-lang="mr" onclick="setLang('mr')">मरा</button>
+    <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+  </div>
+  <button onclick="closeMenu()" style="position:absolute; top:26px; right:26px; background:none; border:none; color:var(--text); width:26px; height:26px;" aria-label="Close menu"><svg width="26" height="26"><use href="#i-close"/></svg></button>
+</div>
+
+<nav id="nav">
+  <div class="logo">
+    <span class="drops">
+      <span style="background:#8b0000"></span>
+      <span style="background:#d4af37"></span>
+      <span style="background:#f1c40f"></span>
+      <span style="background:#1a1a1a"></span>
+    </span>
+    <div class="logo-text">आर.जी<small>Graphics · Flex Printing</small></div>
+  </div>
+  <div class="nav-right-group">
+    <div class="nav-links">
+      <a href="#gallery"><span class="mr">गॅलरी</span><span class="en">Gallery</span></a>
+      <a href="#tool"><span class="mr">बॅनर प्रिव्ह्यू</span><span class="en">Preview Tool</span></a>
+      <a href="#pricing"><span class="mr">दर</span><span class="en">Pricing</span></a>
+      <a href="#contact"><span class="mr">संपर्क</span><span class="en">Contact</span></a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-toggle nav-lang-toggle">
+        <button class="lang-btn active" data-lang="mr" onclick="setLang('mr')">मरा</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+      </div>
+      <a class="wa-btn" onclick="openInquiryForm()" style="cursor:pointer;">
+        <span class="icon-svg" style="width:15px;height:15px;"><svg><use href="#i-whatsapp"/></svg></span><span class="mr">चौकशी</span><span class="en">Inquire</span>
+      </a>
+      <button class="burger" onclick="openMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><span class="icon-svg" style="width:14px;height:14px;"><svg><use href="#i-printer"/></svg></span> <span class="mr">प्रीमियम ब्रँडिंग स्टुडिओ · पुणे</span><span class="en">Premium Branding Studio · Pune</span></span>
+      <h1>
+        <span class="mr">तुमचा ब्रँड, <span class="accent">एकाच ठिकाणी</span> — डिझाईन ते प्रिंट</span>
+        <span class="en">Your Brand, <span class="accent">One Studio</span> — Design to Print</span>
+      </h1>
+      <p class="sub mr">लग्नपत्रिका, फ्लेक्स बॅनर, स्टँडी, बॅकलाईट, व्हिनाईल, आयडी कार्ड — प्रत्येक डिझाईन १००% कस्टमाईज्ड. दर्जेदार प्रिंटींग, वेळेत डिलिव्हरी.</p>
+      <p class="sub en">Wedding cards, flex banners, standees, backlit, vinyl, ID cards — every design 100% customised. Premium print quality, on-time delivery.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" onclick="openInquiryForm()" style="cursor:pointer;">
+          <span class="icon-svg" style="width:17px;height:17px;"><svg><use href="#i-whatsapp"/></svg></span><span class="mr">WhatsApp वर चौकशी करा</span><span class="en">Enquire on WhatsApp</span>
+        </a>
+        <a class="btn-secondary" href="#gallery"><span class="mr">आमचे काम पहा</span><span class="en">View Our Work</span><span>→</span></a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>500+</b><span class="mr">प्रोजेक्ट्स</span><span class="en">Projects</span></div>
+        <div class="stat"><b>7+</b><span class="mr">वर्षांचा अनुभव</span><span class="en">Years Experience</span></div>
+        <div class="stat"><b>100%</b><span class="mr">कस्टम डिझाईन</span><span class="en">Custom Design</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="images/logo.png" onerror="this.src='https://placehold.co/600x600/8b0000/fff?text=Branding+Image'" alt="R.G Graphics poster">
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap">
+  <div class="marquee">
+    <span>फ्लेक्स प्रिंट</span><span>वेडिंग इनव्हिटेशन</span><span>बॅकलाईट प्रिंटींग</span><span>स्टँडी डिझाईन</span><span>व्हिनाईल प्रिंट</span><span>आयडी कार्ड</span><span>डेकोरेशन</span>
+    <span>फ्लेक्स प्रिंट</span><span>वेडिंग इनव्हिटेशन</span><span>बॅकलाईट प्रिंटींग</span><span>स्टँडी डिझाईन</span><span>व्हिनाईल प्रिंट</span><span>आयडी कार्ड</span><span>डेकोरेशन</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec-head">
+  <span class="sec-tag mr">सेवा</span><span class="sec-tag en">Services</span>
+  <h2 class="mr">एका छताखाली संपूर्ण ब्रँडिंग सोल्यूशन</h2>
+  <h2 class="en">Complete Branding Solutions Under One Roof</h2>
+</div>
+<div class="services" id="services-data">
+  <!-- 1 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-jayanti')">
+      <div class="carousel-track" id="track-jayanti">
+        <div class="carousel-slide"><img src="images/img1.jpg" onerror="this.src='https://placehold.co/400x400/8b0000/fff?text=Jayanti+1'"></div>
+        <div class="carousel-slide"><img src="images/img7.jpg" onerror="this.src='https://placehold.co/400x400/333333/fff?text=Jayanti+2'"></div>
+        <div class="carousel-slide"><img src="images/img8.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/fff?text=Jayanti+3'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-jayanti', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-jayanti', 1)">›</button>
+      <div class="carousel-dots" id="dots-jayanti">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-jayanti', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-jayanti', 1)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-jayanti', 2)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">जयंती / पुण्यतिथी पोस्टर</h3><h3 class="en">Jayanti / Punyatithi Posters</h3>
+      <p class="mr">थोर व्यक्तींच्या जयंती-पुण्यतिथीसाठी सन्मानपूर्वक डिझाईन.</p><p class="en">Respectful tribute posters for jayanti & punyatithi of historical figures.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Jayanti / Punyatithi Poster / जयंती-पुण्यतिथी पोस्टर')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 2 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-festival')">
+      <div class="carousel-track" id="track-festival">
+        <div class="carousel-slide"><img src="images/img2.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/fff?text=Festival+1'"></div>
+        <div class="carousel-slide"><img src="images/img5.jpg" onerror="this.src='https://placehold.co/400x400/8b0000/fff?text=Festival+2'"></div>
+        <div class="carousel-slide"><img src="images/img12.jpg" onerror="this.src='https://placehold.co/400x400/006400/fff?text=Festival+3'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-festival', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-festival', 1)">›</button>
+      <div class="carousel-dots" id="dots-festival">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-festival', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-festival', 1)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-festival', 2)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">सण-उत्सव पोस्टर</h3><h3 class="en">Festival Posters</h3>
+      <p class="mr">गणेश चतुर्थी, संकष्टी, विनायक चतुर्थी व सर्व सण डिझाईन.</p><p class="en">Ganesh Chaturthi, Sankashti, Vinayak Chaturthi & recurring festival designs.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Festival Poster / सण-उत्सव पोस्टर')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 3 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-national')">
+      <div class="carousel-track" id="track-national">
+        <div class="carousel-slide"><img src="images/img3.jpg" onerror="this.src='https://placehold.co/400x400/FF9933/fff?text=National+1'"></div>
+        <div class="carousel-slide"><img src="images/img11.jpg" onerror="this.src='https://placehold.co/400x400/138808/fff?text=National+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-national', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-national', 1)">›</button>
+      <div class="carousel-dots" id="dots-national">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-national', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-national', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">राष्ट्रीय दिन पोस्टर</h3><h3 class="en">National Day Posters</h3>
+      <p class="mr">स्वातंत्र्य दिन व इतर राष्ट्रीय दिनांसाठी खास डिझाईन.</p><p class="en">Independence Day & other national day designs.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'National Day Poster / राष्ट्रीय दिन पोस्टर')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 4 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-birthday')">
+      <div class="carousel-track" id="track-birthday">
+        <div class="carousel-slide"><img src="images/img4.jpg" onerror="this.src='https://placehold.co/400x400/8b0000/fff?text=Birthday+1'"></div>
+        <div class="carousel-slide"><img src="images/img13.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/fff?text=Birthday+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-birthday', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-birthday', 1)">›</button>
+      <div class="carousel-dots" id="dots-birthday">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-birthday', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-birthday', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">बर्थडे / पर्सनल ब्रँडिंग पोस्टर</h3><h3 class="en">Birthday / Personal Branding Posters</h3>
+      <p class="mr">बर्थडे पोस्टर व वैयक्तिक ब्रँडिंग शूटसाठी डिझाईन.</p><p class="en">Birthday posters & individual personal-branding designs.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Birthday / Personal Branding Poster / बर्थडे पोस्टर')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 5 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-idcard')">
+      <div class="carousel-track" id="track-idcard">
+        <div class="carousel-slide"><img src="images/img5.jpg" onerror="this.src='https://placehold.co/400x400/333333/fff?text=ID+Card+1'"></div>
+        <div class="carousel-slide"><img src="images/img7.jpg" onerror="this.src='https://placehold.co/400x400/8b0000/fff?text=ID+Card+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-idcard', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-idcard', 1)">›</button>
+      <div class="carousel-dots" id="dots-idcard">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-idcard', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-idcard', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">सोशल मीडिया आयडी कार्ड / प्रोफाईल टेम्प्लेट</h3><h3 class="en">Social Media ID Card / Profile Templates</h3>
+      <p class="mr">मल्टी-साईझ प्रोफाईल बॅनर व सन्मान कार्ड, सर्व स्टँडर्ड साईझमध्ये.</p><p class="en">Multi-size profile banners & tribute cards in all standard sizes.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Social Media ID Card / Profile Template / सोशल मीडिया आयडी कार्ड')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 6 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-quote')">
+      <div class="carousel-track" id="track-quote">
+        <div class="carousel-slide"><img src="images/img6.jpg" onerror="this.src='https://placehold.co/400x400/000000/fff?text=Quote+1'"></div>
+        <div class="carousel-slide"><img src="images/img8.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/fff?text=Quote+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-quote', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-quote', 1)">›</button>
+      <div class="carousel-dots" id="dots-quote">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-quote', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-quote', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">विचार / कोट पोस्टर</h3><h3 class="en">Thought / Quote Posters</h3>
+      <p class="mr">भक्तिपर व प्रेरणादायी मराठी विचार टायपोग्राफी डिझाईन.</p><p class="en">Devotional & motivational Marathi quote typography designs.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Thought / Quote Poster / विचार-कोट पोस्टर')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 7 Wedding Card -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-wedding')">
+      <div class="carousel-track" id="track-wedding">
+        <div class="carousel-slide"><img src="images/img15.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/000?text=Wedding+1'"></div>
+        <div class="carousel-slide"><img src="images/img14.jpg" onerror="this.src='https://placehold.co/400x400/8b0000/fff?text=Wedding+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-wedding', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-wedding', 1)">›</button>
+      <div class="carousel-dots" id="dots-wedding">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-wedding', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-wedding', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">लग्नपत्रिका / वेडिंग कार्ड</h3><h3 class="en">Wedding Cards / Invitations</h3>
+      <p class="mr">लग्न, साखरपुडा आणि मंगल कार्यांसाठी पारंपरिक व आधुनिक डिझाईन.</p><p class="en">Traditional and modern invitations for weddings, engagements & ceremonies.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Wedding Cards / लग्नपत्रिका')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 8 Muhurat -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-muhurat')">
+      <div class="carousel-track" id="track-muhurat">
+        <div class="carousel-slide"><img src="images/img11.jpg" onerror="this.src='https://placehold.co/400x400/333333/fff?text=Muhurat+1'"></div>
+        <div class="carousel-slide"><img src="images/img12.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/fff?text=Muhurat+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-muhurat', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-muhurat', 1)">›</button>
+      <div class="carousel-dots" id="dots-muhurat">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-muhurat', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-muhurat', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">मुहूर्त पत्रिका / मंगल कार्य</h3><h3 class="en">Muhurat Patrika / Events</h3>
+      <p class="mr">गृहप्रवेश, मुंडन, बारसे इत्यादी मंगल कार्यांसाठी खास डिझाईन.</p><p class="en">Custom designs for housewarming, mundan, barase & other auspicious events.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Muhurat Patrika / मुहूर्त पत्रिका')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 9 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-printing')">
+      <div class="carousel-track" id="track-printing">
+        <div class="carousel-slide"><img src="images/img8.jpg" onerror="this.src='https://placehold.co/400x400/000000/fff?text=Flex+Print+1'"></div>
+        <div class="carousel-slide"><img src="images/img10.jpg" onerror="this.src='https://placehold.co/400x400/FF9933/fff?text=Flex+Print+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-printing', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-printing', 1)">›</button>
+      <div class="carousel-dots" id="dots-printing">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-printing', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-printing', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">फ्लेक्स / व्हिनाईल / बॅकलाईट / स्टँडी प्रिंटींग</h3><h3 class="en">Flex / Vinyl / Backlit / Standee Printing</h3>
+      <p class="mr">हाय रिझोल्युशन आउटडोअर प्रिंटींग, सर्व फॉरमॅट.</p><p class="en">High-resolution outdoor printing across every format.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Flex / Vinyl / Backlit / Standee Printing / फ्लेक्स-व्हिनाईल-बॅकलाईट-स्टँडी')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 10 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-ganesh')">
+      <div class="carousel-track" id="track-ganesh">
+        <div class="carousel-slide"><img src="images/img9.jpg" onerror="this.src='https://placehold.co/400x400/006400/fff?text=Ganesh+1'"></div>
+        <div class="carousel-slide"><img src="images/img11.jpg" onerror="this.src='https://placehold.co/400x400/000000/fff?text=Ganesh+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-ganesh', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-ganesh', 1)">›</button>
+      <div class="carousel-dots" id="dots-ganesh">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-ganesh', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-ganesh', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">गणेश डेकोरेशन</h3><h3 class="en">Ganesh Decoration</h3>
+      <p class="mr">गणेश मंडळ व घरगुती डेकोरेशनसाठी डिझाईन व फ्लेक्स.</p><p class="en">Ganesh mandal & home decoration design & flex.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Ganesh Decoration / गणेश डेकोरेशन')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+  <!-- 11 -->
+  <div class="service-card">
+    <div class="service-img-wrapper" onclick="openModal('track-shop')">
+      <div class="carousel-track" id="track-shop">
+        <div class="carousel-slide"><img src="images/img13.jpg" onerror="this.src='https://placehold.co/400x400/8b0000/fff?text=Shop+Branding+1'"></div>
+        <div class="carousel-slide"><img src="images/img10.jpg" onerror="this.src='https://placehold.co/400x400/d4af37/fff?text=Shop+Branding+2'"></div>
+      </div>
+      <button class="carousel-btn prev" onclick="event.stopPropagation(); changeSlide('track-shop', -1)">‹</button>
+      <button class="carousel-btn next" onclick="event.stopPropagation(); changeSlide('track-shop', 1)">›</button>
+      <div class="carousel-dots" id="dots-shop">
+        <span class="dot active" onclick="event.stopPropagation(); goToSlide('track-shop', 0)"></span>
+        <span class="dot" onclick="event.stopPropagation(); goToSlide('track-shop', 1)"></span>
+      </div>
+    </div>
+    <div class="service-content">
+      <h3 class="mr">दुकान / शोरूम ब्रँडिंग</h3><h3 class="en">Shop / Showroom Branding</h3>
+      <p class="mr">दुकान व शोरूमसाठी संपूर्ण साईनेज ब्रँडिंग.</p><p class="en">Complete signage branding for shops & showrooms.</p>
+      <a class="svc-cta" target="_blank" href="#" onclick="return enquire(this,'Shop / Showroom Branding / दुकान-शोरूम ब्रँडिंग')"><svg><use href="#i-whatsapp"/></svg><span class="mr">चौकशी</span><span class="en">Enquire</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="sec-head" id="gallery">
+  <span class="sec-tag mr">पोर्टफोलिओ</span><span class="sec-tag en">Portfolio</span>
+  <h2 class="mr">आमचं अलीकडचं काम</h2>
+  <h2 class="en">Our Recent Work</h2>
+  <p class="mr">प्रत्येक डिझाईन कस्टम बनवलेलं आहे — आवडलेल्या डिझाईनवर टॅप करून थेट WhatsApp वर चौकशी पाठवा.</p>
+  <p class="en">Every design here is fully custom — tap any piece to send a ready-made WhatsApp inquiry.</p>
+</div>
+<div class="g-filters" id="galleryFilters">
+  <button class="g-filter active" data-filter="all"><span class="mr">सर्व</span><span class="en">All</span></button>
+  <button class="g-filter" data-filter="jayanti"><span class="mr">जयंती</span><span class="en">Jayanti</span></button>
+  <button class="g-filter" data-filter="festival"><span class="mr">सण-उत्सव</span><span class="en">Festival</span></button>
+  <button class="g-filter" data-filter="national"><span class="mr">राष्ट्रीय दिन</span><span class="en">National Day</span></button>
+  <button class="g-filter" data-filter="birthday"><span class="mr">बर्थडे</span><span class="en">Birthday</span></button>
+  <button class="g-filter" data-filter="idcard"><span class="mr">आयडी कार्ड</span><span class="en">ID Card</span></button>
+  <button class="g-filter" data-filter="ganesh"><span class="mr">गणेश डेकोरेशन</span><span class="en">Ganesh Decor</span></button>
+  <button class="g-filter" data-filter="personal"><span class="mr">इतर</span><span class="en">Other</span></button>
+</div>
+<div class="gallery" id="galleryGrid">
+  <!-- FESTIVAL -->
+  <div class="g-item" data-cat="festival"><img src="images/img2.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">फेस्टिव्ह पोस्टर</span><span class="g-cat en">Festival Poster</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Festival Poster / फेस्टिव्ह पोस्टर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="festival"><img src="images/img5.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">गणपती डिझाईन</span><span class="g-cat en">Ganpati Design</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Ganpati Festival Design / गणपती डिझाईन')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="festival"><img src="images/img7.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">महाशिवरात्री पोस्टर</span><span class="g-cat en">Mahashivratri Poster</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Mahashivratri Poster / महाशिवरात्री पोस्टर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="festival"><img src="images/img12.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">श्रावण पोस्टर</span><span class="g-cat en">Shravan Poster</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Shravan Poster / श्रावण पोस्टर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  
+  <!-- JAYANTI -->
+  <div class="g-item" data-cat="jayanti"><img src="images/img6.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">शिवजयंती बॅनर</span><span class="g-cat en">Shivjayanti Banner</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Shivjayanti Banner / शिवजयंती बॅनर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="jayanti"><img src="images/img8.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">जयंती पोस्टर</span><span class="g-cat en">Jayanti Poster</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Jayanti Poster / जयंती पोस्टर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+
+  <!-- NATIONAL -->
+  <div class="g-item" data-cat="national"><img src="images/img10.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">स्वातंत्र्य दिन पोस्टर</span><span class="g-cat en">Independence Day Poster</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Independence Day Poster / स्वातंत्र्य दिन पोस्टर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="national"><img src="images/img3.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">ध्वज बॅनर</span><span class="g-cat en">Flag Banner</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Flag Banner / ध्वज बॅनर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+
+  <!-- BIRTHDAY -->
+  <div class="g-item" data-cat="birthday"><img src="images/img4.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">बर्थडे बॅनर</span><span class="g-cat en">Birthday Banner</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Birthday Banner / बर्थडे बॅनर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="birthday"><img src="images/img13.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">बर्थडे पोस्टर</span><span class="g-cat en">Birthday Poster</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Birthday Poster / बर्थडे पोस्टर')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+
+  <!-- ID CARD -->
+  <div class="g-item" data-cat="idcard"><img src="images/img9.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">आयडी कार्ड</span><span class="g-cat en">ID Card</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'ID Card Design / आयडी कार्ड डिझाईन')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+  <div class="g-item" data-cat="idcard"><img src="images/img11.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">बॅकलाईट / आयडी</span><span class="g-cat en">Backlit / ID</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Backlit / आयडी कार्ड')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+
+  <!-- GANESH -->
+  <div class="g-item" data-cat="ganesh"><img src="images/img14.jpg" alt=""><div class="g-overlay"><span class="g-cat mr">गणेश डेकोरेशन</span><span class="g-cat en">Ganesh Decoration</span><a class="g-enquire" target="_blank" href="#" onclick="return enquire(this,'Ganesh Decoration Flex / गणेश डेकोरेशन')"><span class="icon-svg" style="width:13px;height:13px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">चौकशी</span><span class="en">Enquire</span></a></div></div>
+</div>
+
+<!-- BANNER PREVIEW TOOL -->
+<div class="sec-head" id="tool">
+  <span class="sec-tag mr">बॅनर प्रिव्ह्यू टूल</span><span class="sec-tag en">Banner Preview Tool</span>
+  <h2 class="mr">तुमचा बॅनर फ्रेममध्ये कसा दिसेल ते पहा</h2>
+  <h2 class="en">See How Your Banner Looks on a Frame</h2>
+  <p class="mr">प्रकार व साईझ निवडा — प्रत्यक्ष होर्डिंगवर बॅनर कसा दिसेल ते लगेच पहा.</p>
+  <p class="en">Pick a type and size — instantly preview how it looks on a real hoarding frame.</p>
+</div>
+<div class="tool-section">
+  <div class="tool-panel">
+    <div class="field">
+      <label class="mr">बॅनर प्रकार</label><label class="en">Banner Type</label>
+      <select id="bannerType" onchange="updateFrame()">
+        <option value="flex" data-rate="15">फ्लेक्स बॅनर / Flex Banner (₹15/sqft)</option>
+        <option value="vinyl" data-rate="35">व्हिनाईल / Vinyl (₹35/sqft)</option>
+        <option value="backlit" data-rate="120">बॅकलाईट / Backlit (₹120/sqft)</option>
+        <option value="standee" data-rate="450">स्टँडी / Standee (₹450 flat/pc)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="mr">फ्रेम स्टाईल</label><label class="en">Frame Style</label>
+      <select id="frameStyle" onchange="updateFrame()">
+        <option value="pole">पोल होर्डिंग / Pole Hoarding</option>
+        <option value="wall">भिंतीवरील फ्लेक्स / Wall-Mounted Flex</option>
+        <option value="standee">स्टँडी / Standee</option>
+        <option value="rollup">रोल-अप / Roll-Up</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="mr">रुंदी (फूट) / Width (ft)</label>
+      <div class="slider-row">
+        <input type="range" id="wRange" min="2" max="30" value="8" oninput="updateFrame()">
+        <span class="range-val" id="wVal">8 ft</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="mr">उंची (फूट) / Height (ft)</label>
+      <div class="slider-row">
+        <input type="range" id="hRange" min="2" max="20" value="4" oninput="updateFrame()">
+        <span class="range-val" id="hVal">4 ft</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="mr">तुमची डिझाईन अपलोड करा</label><label class="en">Upload Your Design</label>
+      <div class="upload-zone" id="uploadZone" tabindex="0" role="button" aria-label="Upload design">
+        <input type="file" id="uploadInput" accept="image/*" hidden>
+        <span class="icon-svg" style="width:24px;height:24px;"><svg><use href="#i-upload"/></svg></span>
+        <p class="mr">फोटो/लोगो इथे ड्रॅग करा किंवा क्लिक करून निवडा</p>
+        <p class="en">Drag & drop your photo/logo, or tap to browse</p>
+      </div>
+      <button type="button" class="reset-btn" id="resetSampleBtn" onclick="resetToSample()">
+        <span class="icon-svg" style="width:14px;height:14px;"><svg><use href="#i-reset"/></svg></span>
+        <span class="mr">सॅम्पल इमेजवर परत जा</span><span class="en">Reset to Sample</span>
+      </button>
+    </div>
+    <a class="btn-primary" style="width:100%; justify-content:center;" target="_blank" id="toolWaBtn" href="#">
+      <span class="icon-svg" style="width:17px;height:17px;"><svg><use href="#i-whatsapp"/></svg></span><span class="mr">या साईझसाठी चौकशी करा</span><span class="en">Enquire for this size</span>
+    </a>
+  </div>
+  <div class="frame-stage" id="frameStage">
+    <div class="hoarding style-pole" id="hoardingBox">
+      <div class="frame" id="frameBox" style="width:280px; height:160px;">
+        <img src="images/img17.jpg" onerror="this.src='https://placehold.co/600x400/8b0000/fff?text=Upload+Design'" alt="banner preview" id="frameImg">
+      </div>
+      <div class="poles" id="polesEl"><div class="pole"></div><div class="pole"></div></div>
+      <div class="stand-base" id="standBaseEl"></div>
+      <div class="size-tag" id="sizeTag">8 ft × 4 ft</div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="sec-head" id="pricing">
+  <span class="sec-tag mr">दर मोजा</span><span class="sec-tag en">Price Calculator</span>
+  <h2 class="mr">अंदाजे किंमत लगेच पहा</h2>
+  <h2 class="en">Get an Instant Estimate</h2>
+</div>
+<div class="pricing-wrap">
+  <div class="price-card">
+    <div class="price-form">
+      <div class="field">
+        <label class="mr">प्रकार निवडा</label><label class="en">Select Type</label>
+        <select id="priceType" onchange="calcPrice()">
+          <option value="15">फ्लेक्स बॅनर — ₹15/sqft</option>
+          <option value="35">व्हिनाईल — ₹35/sqft</option>
+          <option value="120">बॅकलाईट — ₹120/sqft</option>
+          <option value="flat450">स्टँडी — ₹450/piece</option>
+        </select>
+      </div>
+      <div class="row2">
+        <div class="field"><label class="mr">रुंदी (फूट)</label><input type="number" id="pw" value="8" min="1" oninput="calcPrice()"></div>
+        <div class="field"><label class="mr">उंची (फूट)</label><input type="number" id="ph" value="4" min="1" oninput="calcPrice()"></div>
+      </div>
+      <div class="field"><label class="mr">नग / Quantity</label><input type="number" id="pq" value="1" min="1" oninput="calcPrice()"></div>
+    </div>
+    <div class="total-box">
+      <div class="label mr">अंदाजे एकूण किंमत</div><div class="label en">Estimated Total</div>
+      <div class="amount" id="totalAmt">₹1,920</div>
+      <div class="note mr">* अंतिम किंमत डिझाईन व फिनिशनुसार बदलू शकते. WhatsApp वर पूर्ण खात्री करा.</div>
+      <div class="note en">* Final price may vary with design & finish. Confirm on WhatsApp.</div>
+      <a class="btn-primary" target="_blank" id="priceWaBtn" href="#"><span class="icon-svg" style="width:17px;height:17px;"><svg><use href="#i-whatsapp"/></svg></span><span class="mr">WhatsApp वर चौकशी पाठवा</span><span class="en">Send Inquiry on WhatsApp</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="sec-head" id="about">
+  <span class="sec-tag mr">आमच्याबद्दल</span><span class="sec-tag en">About Us</span>
+  <h2 class="mr">आम्हीच का निवडावे?</h2>
+  <h2 class="en">Why Choose R.G. Graphics?</h2>
+  <p class="mr">७+ वर्षांचा अनुभव, प्रत्येक डिझाईन १००% कस्टम आणि जलद डिलिव्हरी — आम्ही डिझाईनपासून प्रिंटपर्यंत सर्व एकाच ठिकाणी सांभाळतो.</p>
+  <p class="en">7+ years of experience, every design 100% custom, and fast turnaround — we handle everything from design to print under one roof.</p>
+</div>
+<div class="about-grid">
+  <div class="about-card">
+    <span class="ic"><svg><use href="#i-award"/></svg></span>
+    <h3 class="mr">७+ वर्षांचा अनुभव</h3><h3 class="en">7+ Years of Experience</h3>
+    <p class="mr">पुण्यातील शेकडो क्लायंट्ससाठी विश्वासार्ह ब्रँडिंग व प्रिंटींग पार्टनर.</p>
+    <p class="en">A trusted branding & printing partner for hundreds of Pune clients.</p>
+  </div>
+  <div class="about-card">
+    <span class="ic"><svg><use href="#i-printer"/></svg></span>
+    <h3 class="mr">२४ तासात डिलिव्हरी</h3><h3 class="en">24-Hour Turnaround</h3>
+    <p class="mr">बहुतांश ऑर्डर्स दिवसभरात डिझाईन व प्रिंट होऊन तयार.</p>
+    <p class="en">Most orders designed, printed, and ready within the day.</p>
+  </div>
+  <div class="about-card">
+    <span class="ic"><svg><use href="#i-quote"/></svg></span>
+    <h3 class="mr">१००% कस्टम डिझाईन</h3><h3 class="en">100% Custom Design</h3>
+    <p class="mr">प्रत्येक डिझाईन तुमच्या गरजेनुसार खास बनवलेलं, कधीही कॉपी-पेस्ट नाही.</p>
+    <p class="en">Every single design is built for you — never a copy-paste template.</p>
+  </div>
+</div>
+
+<div class="trust">
+  <div class="card"><b>7+</b><span class="mr">वर्षांचा अनुभव</span><span class="en">Years Experience</span></div>
+  <div class="card"><b>500+</b><span class="mr">पूर्ण झालेले प्रोजेक्ट्स</span><span class="en">Projects Delivered</span></div>
+  <div class="card"><b>24hr</b><span class="mr">जलद डिलिव्हरी</span><span class="en">Fast Turnaround</span></div>
+  <div class="card"><b>100%</b><span class="mr">कस्टम डिझाईन</span><span class="en">Custom Design</span></div>
+</div>
+
+<footer id="contact">
+  <div class="foot-grid">
+    <div>
+      <div class="logo" style="margin-bottom:14px;">
+        <span class="drops"><span style="background:#8b0000"></span><span style="background:#d4af37"></span><span style="background:#f1c40f"></span><span style="background:#1a1a1a"></span></span>
+        <div class="logo-text">आर.जी<small>Graphics · Flex Printing</small></div>
+      </div>
+      <p class="mr foot-icon-link" style="align-items:flex-start;"><span class="icon-svg" style="width:16px;height:16px;margin-top:3px;"><svg><use href="#i-pin"/></svg></span><span>लेन नं. १४, टिंगरे नगर रोड, इंटरनॅशनल स्कूल जवळ, पुणे – ४११०३२</span></p>
+      <p class="en foot-icon-link" style="align-items:flex-start;"><span class="icon-svg" style="width:16px;height:16px;margin-top:3px;"><svg><use href="#i-pin"/></svg></span><span>Lane No. 14, Tingre Nagar Road, near International School, Pune – 411032</span></p>
+    </div>
+    <div>
+      <h4 class="mr">क्विक लिंक्स</h4><h4 class="en">Quick Links</h4>
+      <a href="#gallery" class="mr">गॅलरी</a><a href="#gallery" class="en">Gallery</a>
+      <a href="#tool" class="mr">बॅनर प्रिव्ह्यू</a><a href="#tool" class="en">Preview Tool</a>
+      <a href="#pricing" class="mr">दर</a><a href="#pricing" class="en">Pricing</a>
+    </div>
+    <div>
+      <h4 class="mr">संपर्क</h4><h4 class="en">Contact</h4>
+      <a href="tel:+918767436422" class="foot-icon-link"><span class="icon-svg" style="width:16px;height:16px;"><svg><use href="#i-phone"/></svg></span> +91 87674 36422</a>
+      <a href="https://instagram.com/rg_graphics1410" target="_blank" class="foot-icon-link"><span class="icon-svg" style="width:16px;height:16px;"><svg><use href="#i-instagram"/></svg></span> @rg_graphics1410</a>
+      <a href="https://wa.me/918767436422" target="_blank" class="foot-icon-link"><span class="icon-svg" style="width:16px;height:16px;"><svg><use href="#i-whatsapp"/></svg></span> WhatsApp</a>
+    </div>
+  </div>
+  <div class="map-embed">
+    <iframe src="https://www.google.com/maps?q=Tingre+Nagar+Road+Pune+411032&output=embed" width="100%" height="100%" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="R.G. Graphics location"></iframe>
+  </div>
+  <div class="copyright">© 2026 आर.जी ग्राफिक्स | R.G. Graphics — <span class="mr">सर्व हक्क राखीव</span><span class="en">All rights reserved</span></div>
+</footer>
+
+<!-- Floating Buttons -->
+<a class="wa-float" target="_blank" href="https://wa.me/918767436422" aria-label="WhatsApp" style="bottom:80px;"><span class="icon-svg" style="width:26px;height:26px;"><svg><use href="#i-whatsapp"/></svg></span></a>
+
+<a onclick="openInquiryForm()" style="position:fixed; bottom:22px; right:18px; z-index:900; background:var(--primary); width:58px; height:58px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(139,0,0,0.5); cursor:pointer; color:#fff; font-size:24px; text-decoration:none;" aria-label="Inquiry">
+  📩
+</a>
+
+<!-- SERVICE IMAGE MODAL -->
+<div id="serviceModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <div class="modal-carousel-wrapper">
+      <div class="modal-track" id="modalTrack"></div>
+      <button class="modal-prev" onclick="modalChangeSlide(-1)">&#10094;</button>
+      <button class="modal-next" onclick="modalChangeSlide(1)">&#10095;</button>
+    </div>
+    <div class="modal-dots" id="modalDots"></div>
+  </div>
+</div>
+
+<!-- NEW INQUIRY FORM MODAL -->
+<div id="inquiryModal" class="modal-overlay" style="display:none;">
+  <div class="modal-content" style="max-width:500px; padding:30px; background:#fdf9f4;">
+    <span class="modal-close" style="color:#333; top:10px; right:20px;" onclick="closeInquiryForm()">&times;</span>
+    <h2 class="inquiry-title mr">चौकशी पाठवा</h2>
+    <h2 class="inquiry-title en">Send Inquiry</h2>
+    <form id="inquiryForm" onsubmit="submitInquiry(event)">
+      <div class="inq-field">
+        <label class="mr">तुमचे नाव *</label><label class="en">Your Name *</label>
+        <input type="text" id="inqName" required placeholder="आपले नाव">
+      </div>
+      <div class="inq-field">
+        <label class="mr">फोन नंबर *</label><label class="en">Phone Number *</label>
+        <input type="tel" id="inqPhone" required placeholder="+91 98765 43210">
+      </div>
+      <div class="inq-field">
+        <label class="mr">सेवा निवडा</label><label class="en">Select Service</label>
+        <select id="inqService">
+          <option value="General">जयंती / पुण्यतिथी</option>
+          <option value="Festival">सण-उत्सव</option>
+          <option value="National">राष्ट्रीय दिन</option>
+          <option value="Birthday">बर्थडे / पर्सनल</option>
+          <option value="ID Card">आयडी कार्ड</option>
+          <option value="Quote">विचार / कोट</option>
+          <option value="Wedding">लग्नपत्रिका</option>
+          <option value="Muhurat">मुहूर्त पत्रिका</option>
+          <option value="Printing">फ्लेक्स / प्रिंटींग</option>
+          <option value="Ganesh">गणेश डेकोरेशन</option>
+          <option value="Shop">दुकान ब्रँडिंग</option>
+          <option value="Other">इतर</option>
+        </select>
+      </div>
+      <div class="inq-field">
+        <label class="mr">तुमची डिझाईन इमेज (पर्यायी)</label><label class="en">Your Design Image (Optional)</label>
+        <input type="file" id="inqImage" accept="image/*">
+        <div style="font-size:12px; color:#666; margin-top:5px; class="mr">* WhatsApp लिंकद्वारे इमेज ऑटोमॅटिक पाठवली जाऊ शकत नाही. तुम्ही सबमिट केल्यावर, कृपया उघडलेल्या WhatsApp चॅटमध्ये ती स्वतः जोडा.</div>
+      </div>
+      <button type="submit" class="inq-submit"><span class="icon-svg" style="width:18px;height:18px;margin-right:8px;"><svg><use href="#i-whatsapp"/></svg></span> <span class="mr">WhatsApp वर पाठवा</span><span class="en">Send on WhatsApp</span></button>
+    </form>
+  </div>
+</div>
+
+<script>
+// ---------- EXISTING ORIGINAL SCRIPTS ----------
+function setLang(l){
+  document.body.className = 'lang-' + l;
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.classList.toggle('active', btn.getAttribute('data-lang') === l);
+  });
+}
+window.onscroll = function(){
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+};
+document.querySelectorAll('.g-filter').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.g-filter').forEach(function(b){b.classList.remove('active');});
+    btn.classList.add('active');
+    var f = btn.getAttribute('data-filter');
+    document.querySelectorAll('.g-item').forEach(function(item){
+      var show = (f === 'all') || (item.getAttribute('data-cat') === f);
+      item.classList.toggle('g-hidden', !show);
+    });
+  });
+});
+
+function openMenu(){document.getElementById('mobile-menu').style.display='flex';}
+function closeMenu(){document.getElementById('mobile-menu').style.display='none';}
+document.querySelectorAll('.mm-link').forEach(function(a){a.addEventListener('click', closeMenu);});
+
+function enquire(el, label){
+  var isMr = document.body.classList.contains('lang-mr');
+  var msg = isMr
+    ? 'नमस्कार आर.जी ग्राफिक्स 🙏\nमला खालील डिझाईन हवे आहे:\n▸ प्रकार: ' + label + '\nकृपया किंमत व उपलब्धता सांगा.'
+    : 'Hello R.G Graphics,\nI would like this design:\n▸ Type: ' + label + '\nPlease share pricing & availability.';
+  el.href = 'https://wa.me/918767436422?text=' + encodeURIComponent(msg);
+  return true;
+}
+
+function updateFrame(){
+  var w = parseInt(document.getElementById('wRange').value);
+  var h = parseInt(document.getElementById('hRange').value);
+  document.getElementById('wVal').textContent = w + ' ft';
+  document.getElementById('hVal').textContent = h + ' ft';
+  var maxW = 340, maxH = 260;
+  var scale = Math.min(maxW / w, maxH / h);
+  var boxW = Math.max(120, w * scale);
+  var boxH = Math.max(70, h * scale);
+  var frame = document.getElementById('frameBox');
+  frame.style.width = boxW + 'px';
+  frame.style.height = boxH + 'px';
+  document.getElementById('sizeTag').textContent = w + ' ft × ' + h + ' ft';
+
+  var styleSel = document.getElementById('frameStyle');
+  var styleVal = styleSel.value;
+  var hoarding = document.getElementById('hoardingBox');
+  hoarding.className = 'hoarding style-' + styleVal;
+  document.getElementById('frameStage').className = 'frame-stage style-' + styleVal;
+
+  var typeSel = document.getElementById('bannerType');
+  var typeLabel = typeSel.options[typeSel.selectedIndex].text;
+  var styleLabel = styleSel.options[styleSel.selectedIndex].text;
+  var isMr = document.body.classList.contains('lang-mr');
+  var msg = isMr
+    ? 'नमस्कार आर.जी ग्राफिक्स 🙏\nमला खालील बॅनर हवे आहे:\n▸ प्रकार: ' + typeLabel + '\n▸ फ्रेम स्टाईल: ' + styleLabel + '\n▸ साईझ: ' + w + ' x ' + h + ' फूट\nकृपया किंमत व उपलब्धता सांगा.'
+    : 'Hello R.G Graphics,\nI need this banner:\n▸ Type: ' + typeLabel + '\n▸ Frame Style: ' + styleLabel + '\n▸ Size: ' + w + ' x ' + h + ' ft\nPlease share pricing & availability.';
+  document.getElementById('toolWaBtn').href = 'https://wa.me/918767436422?text=' + encodeURIComponent(msg);
+}
+
+var SAMPLE_IMG_SRC = 'images/img1.jpg';
+var uploadedObjectUrl = null;
+
+function applyUploadedImage(file){
+  if(!file || file.type.indexOf('image/') !== 0) return;
+  if(uploadedObjectUrl) URL.revokeObjectURL(uploadedObjectUrl);
+  uploadedObjectUrl = URL.createObjectURL(file);
+  document.getElementById('frameImg').src = uploadedObjectUrl;
+}
+
+function resetToSample(){
+  if(uploadedObjectUrl){ URL.revokeObjectURL(uploadedObjectUrl); uploadedObjectUrl = null; }
+  document.getElementById('frameImg').src = SAMPLE_IMG_SRC;
+  document.getElementById('uploadInput').value = '';
+}
+
+(function(){
+  var zone = document.getElementById('uploadZone');
+  var input = document.getElementById('uploadInput');
+  if(!zone || !input) return;
+  zone.addEventListener('click', function(){ input.click(); });
+  zone.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); input.click(); } });
+  input.addEventListener('change', function(){ if(input.files && input.files[0]) applyUploadedImage(input.files[0]); });
+  ['dragenter','dragover'].forEach(function(evt){
+    zone.addEventListener(evt, function(e){ e.preventDefault(); e.stopPropagation(); zone.classList.add('drag-over'); });
+  });
+  ['dragleave','drop'].forEach(function(evt){
+    zone.addEventListener(evt, function(e){ e.preventDefault(); e.stopPropagation(); zone.classList.remove('drag-over'); });
+  });
+  zone.addEventListener('drop', function(e){
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if(file) applyUploadedImage(file);
+  });
+})();
+
+function calcPrice(){
+  var typeSel = document.getElementById('priceType');
+  var val = typeSel.value;
+  var w = parseFloat(document.getElementById('pw').value) || 0;
+  var h = parseFloat(document.getElementById('ph').value) || 0;
+  var q = parseFloat(document.getElementById('pq').value) || 1;
+  var total;
+  if(val === 'flat450'){
+    total = 450 * q;
+  } else {
+    total = w * h * parseFloat(val) * q;
+  }
+  document.getElementById('totalAmt').textContent = '₹' + Math.round(total).toLocaleString('en-IN');
+
+  var typeLabel = typeSel.options[typeSel.selectedIndex].text;
+  var isMr = document.body.classList.contains('lang-mr');
+  var msg = isMr
+    ? 'नमस्कार आर.जी ग्राफिक्स 🙏\nमला किंमत हवी आहे:\n▸ प्रकार: ' + typeLabel + '\n▸ साईझ: ' + w + ' x ' + h + ' फूट\n▸ नग: ' + q + '\n▸ अंदाजे किंमत: ₹' + Math.round(total).toLocaleString('en-IN') + '\nकृपया अंतिम किंमत सांगा.'
+    : 'Hello R.G Graphics,\nI need pricing for:\n▸ Type: ' + typeLabel + '\n▸ Size: ' + w + ' x ' + h + ' ft\n▸ Qty: ' + q + '\n▸ Estimated: ₹' + Math.round(total).toLocaleString('en-IN') + '\nPlease confirm final price.';
+  document.getElementById('priceWaBtn').href = 'https://wa.me/918767436422?text=' + encodeURIComponent(msg);
+}
+
+updateFrame();
+calcPrice();
+
+// ---------- CAROUSEL & POPUP MODAL SCRIPTS ----------
+let modalState = { trackId: null, index: 0, total: 0 };
+
+function changeSlide(trackId, dir) {
+  const track = document.getElementById(trackId);
+  if(!track) return;
+  const slides = track.querySelectorAll('.carousel-slide');
+  const dotsContainer = document.getElementById('dots-' + trackId.replace('track-', ''));
+  const dots = dotsContainer ? dotsContainer.querySelectorAll('.dot') : [];
+  let currentIndex = 0;
+  dots.forEach((d, i) => { if(d.classList.contains('active')) currentIndex = i; });
+  
+  let newIndex = (currentIndex + dir + slides.length) % slides.length;
+  
+  track.style.transform = `translateX(-${newIndex * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === newIndex));
+}
+
+function goToSlide(trackId, idx) {
+  const track = document.getElementById(trackId);
+  if(!track) return;
+  const slides = track.querySelectorAll('.carousel-slide');
+  const dotsContainer = document.getElementById('dots-' + trackId.replace('track-', ''));
+  const dots = dotsContainer ? dotsContainer.querySelectorAll('.dot') : [];
+  
+  track.style.transform = `translateX(-${idx * 100}%)`;
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+function openModal(trackId) {
+  const track = document.getElementById(trackId);
+  if(!track) return;
+  const slides = track.querySelectorAll('.carousel-slide');
+  const images = Array.from(slides).map(slide => slide.querySelector('img').src);
+  
+  modalState.trackId = trackId;
+  modalState.index = 0;
+  modalState.total = images.length;
+
+  const modalTrack = document.getElementById('modalTrack');
+  const modalDots = document.getElementById('modalDots');
+  modalTrack.innerHTML = '';
+  modalDots.innerHTML = '';
+
+  images.forEach((src, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'modal-slide';
+    slide.innerHTML = `<img src="${src}" alt="Service Image">`;
+    modalTrack.appendChild(slide);
+
+    const dot = document.createElement('span');
+    dot.className = 'modal-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => modalGoToSlide(i);
+    modalDots.appendChild(dot);
+  });
+
+  document.getElementById('serviceModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  modalUpdateCarousel();
+}
+
+function closeModal() {
+  document.getElementById('serviceModal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+
+function modalChangeSlide(dir) {
+  modalState.index = (modalState.index + dir + modalState.total) % modalState.total;
+  modalUpdateCarousel();
+}
+
+function modalGoToSlide(idx) {
+  modalState.index = idx;
+  modalUpdateCarousel();
+}
+
+function modalUpdateCarousel() {
+  const track = document.getElementById('modalTrack');
+  if(!track) return;
+  track.style.transform = `translateX(-${modalState.index * 100}%)`;
+  const dots = document.querySelectorAll('.modal-dot');
+  dots.forEach((dot, i) => dot.classList.toggle('active', i === modalState.index));
+}
+
+document.getElementById('serviceModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModal();
+});
+
+// ---------- NEW INQUIRY FORM FUNCTIONS ----------
+function openInquiryForm() {
+  document.getElementById('inquiryModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+function closeInquiryForm() {
+  document.getElementById('inquiryModal').style.display = 'none';
+  document.body.style.overflow = 'auto';
+}
+document.getElementById('inquiryModal').addEventListener('click', function(e) {
+  if (e.target === this) closeInquiryForm();
+});
+
+function submitInquiry(e) {
+  e.preventDefault();
+  var name = document.getElementById('inqName').value;
+  var phone = document.getElementById('inqPhone').value;
+  var service = document.getElementById('inqService').value;
+  var fileInput = document.getElementById('inqImage');
+  
+  var isMr = document.body.classList.contains('lang-mr');
+  var msg = isMr 
+    ? 'नमस्कार आर.जी ग्राफिक्स 🙏\n\n📝 चौकशी तपशील:\n▸ नाव: ' + name + '\n▸ फोन: ' + phone + '\n▸ सेवा: ' + service + '\n\nकृपया किंमत व उपलब्धता सांगा.\n\n* ⚠️ कृपया खालील WhatsApp चॅटमध्ये "संलग्न" करून आपली डिझाईन इमेज पाठवा.'
+    : 'Hello R.G Graphics 🙏\n\n📝 Inquiry Details:\n▸ Name: ' + name + '\n▸ Phone: ' + phone + '\n▸ Service: ' + service + '\n\nPlease share pricing & availability.\n\n* ⚠️ Please attach your design image manually in this WhatsApp chat.';
+  
+  var waUrl = 'https://wa.me/918767436422?text=' + encodeURIComponent(msg);
+  window.open(waUrl, '_blank');
+  
+  closeInquiryForm();
+}
+</script>
+</body>
+</html>
